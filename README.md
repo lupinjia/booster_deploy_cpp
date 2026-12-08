@@ -33,6 +33,8 @@ C++ 策略部署程序，将 mjlab 导出的 ONNX 运动策略部署到 Booster 
 
 ![amp（RL+AMP）行走](./20260816_k1_walk_amp.gif)
 
+![amp行走+跌倒恢复](./20261208_k1_walk_recovery.gif)
+
 ## 架构
 
 ```
