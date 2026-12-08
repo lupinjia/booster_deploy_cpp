@@ -131,14 +131,6 @@ set_target_properties(booster_deploy_cpp PROPERTIES
   INSTALL_RPATH_USE_LINK_PATH TRUE
 )
 
-add_executable(virtual_remote tools/virtual_remote.cpp)
-target_link_libraries(virtual_remote
-  pthread
-  ${BOOSTER_SDK_LIBRARY}
-  ${CMAKE_DL_LIBS}
-  rt
-)
-
 # standalone local-joystick value dump tool (no SDK/onnxruntime needed)
 add_executable(joystick_test tools/joystick_test.cpp)
 target_link_libraries(joystick_test

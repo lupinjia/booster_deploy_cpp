@@ -54,7 +54,6 @@ booster_deploy_cpp/
 ├── models/                       # ONNX 策略模型（见上方模型表）
 ├── third_party/onnxruntime/      # 本地化 onnxruntime C++ SDK（头文件 + lib）
 └── tools/
-    ├── virtual_remote.cpp        # 无手柄集成测试工具（仿真发布脚本化手柄状态）
     ├── joystick_test.cpp         # 本地手柄设备值读取测试工具
     └── depth_recorder.cpp        # 深度图录制工具（16.6Hz 存 PNG；真机 rt/boostercamera/head/depth）
 ```
@@ -164,25 +163,6 @@ PD 增益、CTRL 逐关节增益回退值（`ctrl_kp` / `ctrl_kd`）、fall-safe
 （`enable_fall_safe`）、速度命令映射（`velocity_command`：两档 x 速度上限、
 `vx_min` 下限以及 y/yaw 的 min/max）、DDS 参数和真机手柄设备路径
 （`joystick_device`）。
-
-## 集成测试（无手柄）
-
-```bash
-# 1. 启动仿真（K1）
-cd booster_mujoco
-export BOOSTER_FASTRTPS_DEFAULT_PROFILES_FILE=$PWD/fastdds_profile.xml
-xvfb-run -a ./simulate/build/booster_mujoco -r k1
-
-# 2. 启动部署程序
-cd booster_deploy_cpp/build
-./booster_deploy_cpp
-
-# 3. 启动虚拟手柄（自动执行 START -> STAND -> CTRL -> 速度指令 -> STOP）
-./virtual_remote lo
-```
-
-`virtual_remote` 发布脚本化的 RemoteControllerState 序列，用于端到端验证
-状态机流转与策略推理。注意 DDS 发现需要数秒，请等待部署程序就绪后再操作。
 
 ## 深度图录制（depth_recorder）
 
